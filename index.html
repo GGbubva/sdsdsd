@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlayMC - Edycja 1</title>
+
+  <style>
+    :root{
+      --bg:#05070a;
+      --primary:#00ffff;
+      --card:rgba(255,255,255,0.03);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:var(--bg);
+      color:white;
+      overflow-x:hidden;
+      transition:0.4s;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at top, color-mix(in srgb, var(--primary) 25%, transparent), transparent 60%),
+        radial-gradient(circle at bottom, rgba(0,0,0,0.4), transparent 60%);
+      z-index:-1;
+    }
+
+    header{
+      padding:80px 20px;
+      text-align:center;
+      background:linear-gradient(90deg,var(--primary),#000000);
+      color:black;
+      font-weight:bold;
+      letter-spacing:2px;
+    }
+
+    nav{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      background:#0a0f14;
+      padding:15px;
+      position:sticky;
+      top:0;
+      border-bottom:1px solid #00ffff33;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:var(--primary);
+      text-decoration:none;
+      padding:10px 14px;
+      border:1px solid #00ffff55;
+      border-radius:10px;
+    }
+
+    section{
+      max-width:1100px;
+      margin:auto;
+      padding:80px 20px;
+      display:flex;
+      align-items:center;
+      gap:40px;
+    }
+
+    .card{
+      flex:1;
+      background:var(--card);
+      border:1px solid #00ffff22;
+      padding:30px;
+      border-radius:15px;
+      backdrop-filter:blur(8px);
+    }
+
+    .title3d{
+      font-size:28px;
+      color:var(--primary);
+      text-shadow:2px 2px 0 #000, 6px 6px 15px rgba(0,0,0,0.4);
+      margin-bottom:15px;
+    }
+
+    .left{flex-direction:row;}
+    .right{flex-direction:row-reverse;}
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#aaa;
+    }
+
+    /* CHAT */
+    .chat-toggle{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:var(--primary);
+      border:none;
+      padding:12px;
+      border-radius:50%;
+      cursor:pointer;
+    }
+
+    .chat{
+      position:fixed;
+      right:20px;
+      bottom:80px;
+      width:320px;
+      height:420px;
+      background:#111;
+      border:1px solid #00ffff33;
+      border-radius:12px;
+      padding:10px;
+      display:none;
+      flex-direction:column;
+    }
+
+    .chat-box{
+      flex:1;
+      overflow:auto;
+      font-size:13px;
+      padding:5px;
+    }
+
+    .msg{
+      margin:6px 0;
+      padding:8px;
+      border-radius:10px;
+      max-width:90%;
+    }
+
+    .user{
+      background:#003344;
+      margin-left:auto;
+      text-align:right;
+    }
+
+    .ai{
+      background:#1a1a1a;
+      border:1px solid var(--primary);
+      margin-right:auto;
+    }
+
+    .option{
+      background:#0a0a0a;
+      border:1px solid var(--primary);
+      color:var(--primary);
+      padding:10px;
+      border-radius:20px;
+      cursor:pointer;
+      text-align:center;
+      margin-top:6px;
+    }
+
+    /* COLOR SWITCH (NOWE - LEWY DOLNY RÓG) */
+    .theme{
+      position:fixed;
+      left:20px;
+      bottom:20px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      z-index:999;
+    }
+
+    .theme button{
+      background:#111;
+      border:1px solid var(--primary);
+      color:var(--primary);
+      padding:8px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:12px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SlayMC - Edycja 1</h1>
+</header>
+
+<nav>
+  <a href="#info">Co to jest</a>
+  <a href="#roleplay">Na czym polega</a>
+  <a href="#discord">Discord</a>
+</nav>
+
+<section id="info" class="right">
+  <div class="card">
+    <div class="title3d">Co to jest SlayMC?</div>
+    <p>SlayMC to serwer Minecraft inspirowany klimatem QSMP, jednak nie jest jego kopią ani nie posiada modów 1:1. Serwer działa przez aplikację Modrinth, a nie poprzez tradycyjne IP. Aby dołączyć, wymagane jest posiadanie oryginalnej (Premium) wersji Minecrafta. Gracz musi dołączyć na Discord i zapoznać się z regulaminem. Wstęp możliwy po wygraniu rekrutacji.</p>
+  </div>
+</section>
+
+<section id="roleplay" class="left">
+  <div class="card">
+    <div class="title3d">Na czym polega SlayMC?</div>
+    <p>SlayMC to serwer roleplay, gdzie gracze mogą tworzyć państwa, rozwijać je i budować ekonomię opartą na walucie serwerowej. Możesz tworzyć państwa, dołączać do innych i rozwijać RP. Tereny są przydzielane przez właściciela po zgłoszeniu obszaru A–B, który jest mapowany i publikowany.</p>
+  </div>
+</section>
+
+<section id="discord" class="right">
+  <div class="card">
+    <div class="title3d">Discord</div>
+    <p>SlayMC posiada własny Discord, na który każdy gracz musi dołączyć przed grą. Obowiązuje regulamin Discorda i serwera SlayMC. Wszystkie zasady trzeba przeczytać od A do Z. Rekrutacja odbywa się co tydzień lub dwa. 🔗 <a href="https://discord.gg/8pqjM3PK" target="_blank">Dołącz na Discord</a></p>
+  </div>
+</section>
+
+<footer>© 2026 SlayMC</footer>
+
+<!-- CHAT -->
+<button class="chat-toggle" onclick="toggleChat()">💬</button>
+
+<div class="chat" id="chat">
+  <div class="chat-box" id="box">
+    <div class="msg ai">AI: Wybierz opcję 👇</div>
+  </div>
+
+  <div class="option" onclick="pick(1)">📩 Co to jest SlayMC?</div>
+  <div class="option" onclick="pick(2)">ℹ Jak dołączyć?</div>
+  <div class="option" onclick="pick(3)">❌ Nic</div>
+</div>
+
+<!-- THEME SWITCH -->
+<div class="theme">
+  <button onclick="setTheme('cyan')">Cyan</button>
+  <button onclick="setTheme('galaxy')">Galaxy</button>
+  <button onclick="setTheme('orange')">Orange</button>
+  <button onclick="setTheme('void')">Void</button>
+</div>
+
+<script>
+function toggleChat(){
+  const c=document.getElementById('chat');
+  c.style.display=c.style.display==='flex'?'none':'flex';
+}
+
+function addMsg(text,type){
+  const box=document.getElementById('box');
+  const div=document.createElement('div');
+  div.className='msg '+type;
+  div.innerText=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+function pick(x){
+
+  if(x===1){
+    addMsg("Co to jest SlayMC?","user");
+    addMsg(`SlayMC to serwer Minecraft inspirowany klimatem QSMP, jednak nie jest jego kopią ani nie posiada modów 1:1. Serwer działa przez aplikację Modrinth, a nie poprzez tradycyjne IP. Aby dołączyć, wymagane jest posiadanie oryginalnej (Premium) wersji Minecrafta. Gracz musi dołączyć na Discord i zapoznać się z regulaminem. Wstęp możliwy po wygraniu rekrutacji.","ai");
+  }
+
+  if(x===2){
+    addMsg("Jak dołączyć?","user");
+    addMsg(`Aby dołączyć do SlayMC, musisz najpierw posiadać oryginalne Minecraft (Premium). Następnie dołącz na serwer Discord, gdzie znajdziesz wszystkie zasady i regulaminy, które trzeba dokładnie przeczytać i zaakceptować. Kolejnym krokiem jest udział w konkursie rekrutacyjnym, który odbywa się co tydzień lub co dwa tygodnie. Wygrana w nim daje dostęp do serwera. Po spełnieniu tych warunków otrzymasz możliwość wejścia na SlayMC i rozpoczęcia gry roleplay.","ai");
+  }
+
+  if(x===3){
+    addMsg("Nic","user");
+    addMsg("No cóż, może innym razem 🙂","ai");
+    setTimeout(()=>{
+      document.getElementById('box').innerHTML='<div class="msg ai">AI: Wybierz opcję 👇</div>';
+    },2000);
+  }
+}
+
+/* THEME LOGIC */
+function setTheme(t){
+  if(t==='cyan') document.documentElement.style.setProperty('--primary','#00ffff');
+  if(t==='galaxy') document.documentElement.style.setProperty('--primary','#b000ff');
+  if(t==='orange') document.documentElement.style.setProperty('--primary','#ff8c00');
+  if(t==='void') document.documentElement.style.setProperty('--primary','#ffffff');
+}
+</script>
+
+</body>
+</html>
